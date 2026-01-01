@@ -81,7 +81,7 @@
 
                                                 <a href="/tugas/hapus/{{ $item->id }}"
                                                     class="px-4 py-2 text-sm font-medium text-white transition-colors duration-300 bg-gray-700 rounded-md hover:bg-red-600 dark:bg-gray-200 dark:text-black dark:hover:bg-red-500"
-                                                    onclick="return confirm('Yakin hapus?')">
+                                                    onclick="return confirm('Yakin mau hapus datanya sob ?')">
                                                     Hapus
                                                 </a>
                                             </div>

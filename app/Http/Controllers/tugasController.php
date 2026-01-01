@@ -32,7 +32,7 @@ class tugasController extends Controller
             'status' => 0
         ]);
 
-        return redirect('/data-tugas')->with('sukses', 'Tugas berhasil ditambahkan');
+        return redirect('/data-tugas')->with('sukses', 'Datamu berhasil ditambahin sob');
     }
 
     public function edit($id)
@@ -57,7 +57,7 @@ class tugasController extends Controller
             'deskripsi' => $request->deskripsi,
         ]);
 
-        return redirect('/data-tugas')->with('sukses', 'Data berhasil di Update');
+        return redirect('/data-tugas')->with('sukses', 'Data berhasil di update ya sob');
     }
 
     public function showData()
@@ -71,6 +71,6 @@ class tugasController extends Controller
         $tugas = \App\Models\tugas::findOrFail($id);
         $tugas->delete();
 
-        return redirect('/data-tugas')->with('sukses', 'Tugas berhasil dihapus!');
+        return redirect('/data-tugas')->with('sukses', 'Data Berhasil nih dihapus');
     }
 }

@@ -181,34 +181,77 @@
 
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
-        <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+        <a href="{{ route('dashboard') }}" class="flex items-center px-3 py-3 text-sm text-black capitalize transition-colors duration-300 transform dark:text-white hover:bg-gray-100 dark:hover:bg-gray-900 dark:hover:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+            </svg>
+
+            <span class="mx-1">
                 {{ __('Dashboard') }}
-            </x-responsive-nav-link>
-        </div>
+            </span>
+        </a>
+
+        <a href="{{ route('tugas.data') }}" class="flex items-center px-3 py-3 text-sm text-black capitalize transition-colors duration-300 transform dark:text-white hover:bg-gray-100 dark:hover:bg-gray-900 dark:hover:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.125 2.25h-4.5c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125v-9M10.125 2.25h.375a9 9 0 019 9v.375M10.125 2.25A3.375 3.375 0 0113.5 5.625v1.5c0 .621.504 1.125 1.125 1.125h1.5a3.375 3.375 0 013.375 3.375M9 15l2.25 2.25L15 12" />
+            </svg>
+
+            <span class="mx-1">
+                {{ __('Data') }}
+            </span>
+        </a>
+
+        <a href="{{ route('profile.edit') }}" class="flex items-center px-3 py-3 text-sm text-black capitalize transition-colors duration-300 transform dark:text-white hover:bg-gray-100 dark:hover:bg-gray-900 dark:hover:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+            </svg>
+
+            <span class="mx-1">
+                {{ __('Lihat Profil') }}
+            </span>
+        </a>
+        <button
+            @click="if (document.documentElement.classList.contains('dark')) {
+                                        document.documentElement.classList.remove('dark');
+                                        localStorage.setItem('color-theme', 'light');
+                                    } else {
+                                        document.documentElement.classList.add('dark');
+                                        localStorage.setItem('color-theme', 'dark');
+                                    }"
+            type="button"
+            class="flex items-center w-full px-4 py-3 text-sm  text-black capitalize transition-colors duration-300 transform dark:text-white hover:bg-gray-300 dark:hover:bg-gray-900 dark:hover:text-white">
+            <svg class="hidden dark:block w-5 h-5 mx-1" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" />
+            </svg>
+
+            <svg class="block dark:hidden w-5 h-5 mx-1" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+            </svg>
+
+            <span class="mx-1">
+                <span class="block dark:hidden">{{ __('Mode Gelap') }}</span>
+                <span class="hidden dark:block">{{ __('Mode Terang') }}</span>
+            </span>
+        </button>
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200">
             <div class="px-4">
-                <div class="font-medium text-base text-gray-800">{{ Auth::user()?->name }}</div>
+                <div class="font-medium text-base text-gray-800 dark:text-white">{{ Auth::user()?->name }}</div>
                 <div class="font-medium text-sm text-gray-500">{{ Auth::user()?->email ?? '' }}</div>
             </div>
 
-            <div class="mt-3 space-y-1">
-                <x-responsive-nav-link :href="route('profile.edit')">
-                    {{ __('Profile') }}
-                </x-responsive-nav-link>
+            <div class="space-y-1">
+                <x-dropdown-link :href="route('login')"
+                    class="transition duration-300 ease-in-out text-black dark:text-white dark:hover:bg-gray-900 hover:bg-gray-300">
+                    {{ __('Masuk') }}
+                </x-dropdown-link>
 
                 <!-- Authentication -->
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-
-                    <x-responsive-nav-link :href="route('logout')"
-                        onclick="event.preventDefault();
-                                        this.closest('form').submit();">
-                        {{ __('Log Out') }}
-                    </x-responsive-nav-link>
-                </form>
+                <x-dropdown-link :href="route('register')"
+                    class="transition duration-300 ease-in-out text-black dark:text-white dark:hover:bg-gray-900 hover:bg-gray-300">
+                    {{ __('Registrasi') }}
+                </x-dropdown-link>
             </div>
         </div>
     </div>
